@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093702-E938-CompositeOffsetsBelowLeastPrimeFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108",
+      "source": {
+        "revision": "4cabc42ad81d1396fd3f9cb99b5a6a7bcba0e20c",
+        "path": "README.md",
+        "sha256": "a0c49f3d591e107949ba9b753680117bda5877b58a2b4e8dce0a3f4ae94b71b9",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, page 92, the standalone question beginning “Given c” after the least-prime-factor weighted sum.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. The Formal Conjectures Authors gave an equivalent Lean statement for Erdős Problem 463."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $c$, is there a threshold $n_0(c)$ such that for every integer $n>n_0(c)$ some composite integer $m$ satisfies both of the following strict inequalities?\n$$\nn+c<m<n+p(m)\n$$",
+          "title": "Erdős Problem 463 on diverging composite offsets below the least prime factor",
+          "value": "The formal statement specifies how the threshold depends on the offset bound. It requires a composite to the right of every sufficiently large integer whose offset exceeds that bound and stays below its least prime factor."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $c$，是否都存在一个门槛 $n_0(c)$，使得每个超过 $n_0(c)$ 的整数 $n$ 都有一个合数 $m$ 满足下列严格不等式？\n$$\nn+c<m<n+p(m)\n$$",
+          "title": "Erdős 第 463 题中趋于无穷且小于最小素因子的合数偏移",
+          "value": "形式化题面明确门槛可随偏移下界变化。每个充分大的整数右侧都须有一个合数，其偏移严格大于该下界且小于它的最小素因子。"
+        }
+      }
+    }
+  }
 }
