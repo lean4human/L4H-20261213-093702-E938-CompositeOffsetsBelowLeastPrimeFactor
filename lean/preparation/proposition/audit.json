@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "c = 0 仍在量词范围内。n = n₀ 不受见证义务约束，有限多个坏 n 可以由提高门槛避开。",
+      "clause": "eventual-threshold",
+      "conclusion": "每个给定 c 最终处处有合数见证。证明否定需固定一个 c，并在任意候选门槛后找到失败的 n。",
+      "definitions": "三个绑定量均为自然数，n₀(c) 是选定门槛的记法。两个语言版本的假设段均列出这一约定。",
+      "dependencies": "量词依次约束后续存在量 m 和两条不等式，采用 Mathlib 的自然数顺序及 Lean 的逻辑联结词。",
+      "hypotheses": "只有 n₀ < n 才触发见证义务。管理题面英文内联不等式与中文“每个超过”给出同一严格前提。",
+      "nonvacuity": "任何门槛的后继自然数都满足严格前提，门槛再大也能继续选 n，因而无法靠门槛避开全部见证义务。",
+      "quantifiers": "∀ c、∃ n₀、∀ n 的顺序给每个 c 独立的门槛，并要求门槛之上的所有自然数 n。",
+      "scope_and_credit": "此顺序保留 Erdős 与 Graham 原问中“Given c”和“always”的配合，也覆盖索引中偏移函数趋于无穷的等价形式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 的 1 < m 排除 0 与 1，¬ Nat.Prime m 排除大于 1 的素数。例如 4 通过合数条件，2 不能通过。",
+      "clause": "composite-witness",
+      "conclusion": "见证须为一个合数，并同时通过下界与上界。一个位置合适的素数仍然不能充当见证。",
+      "definitions": "自然数 m 为合数等价于 1 < m 且 ¬ Nat.Prime m，恰为固定 Formal Conjectures 的 Nat.Composite 定义。",
+      "dependencies": "冻结目标的 ¬ Nat.Prime m 依赖 Mathlib 的自然数素性定义，1 < m 使用自然数顺序。",
+      "hypotheses": "n 已超过其门槛后才寻找 m，要求 m 属于自然数并满足合数的两个判断条件及后续严格界。",
+      "nonvacuity": "合数约束可满足，例如 m = 25。对 c = 1、n = 23，25 还同时满足两端不等式。",
+      "quantifiers": "存在量 m 位于给定 c、门槛和 n 的作用域内。两个不等式共用一次选择得到的这个 m。",
+      "scope_and_credit": "1980 年原问与 1992 年式（8）均明写 composite。固定 Formal Conjectures 源文件把相同限制写为 m.Composite。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = n + c 被排除。c = 0 时 m 仍必须大于 n，且自然数偏移至少为 1。",
+      "clause": "strict-lower-bound",
+      "conclusion": "Lean 中的 n + c < m 与原文 m > n + c 为同一严格比较，保证见证确在 n 的右侧。",
+      "definitions": "因为 c 非负且 m > n + c，偏移 m − n 有正值，并严格大于 c。两个语言版本采用同一加法不等式。",
+      "dependencies": "采用自然数加法和小于关系直接写下界。由下界得到 m > n 后，作为解释的偏移差可按整数差理解。",
+      "hypotheses": "比较量均为自然数。只有已达到 n₀ < n 的 n 才需要找到满足严格下界的合数。",
+      "nonvacuity": "取 c = 1、n = 23、m = 25 时有 24 < 25，且同一合数也满足严格上界。",
+      "quantifiers": "c 先给定，n 越过门槛后才选 m。每个这样的 n 对 m 单独施加同一个 c 所决定的距离下界。",
+      "scope_and_credit": "1980 年原问量化任意 c。1992 年的 m > n 是 c = 0 的子情形，A401176 的数表覆盖有限个下标。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = n + p(m) 被排除。对 m = 25、n = 20，偏移正好为 5，因而不能作见证。",
+      "clause": "strict-upper-bound",
+      "conclusion": "冻结显示公式和 Lean 都要求偏移严格小于最小素因子，保持原句 m − p(m) < n 的方向。",
+      "definitions": "原式 m − p(m) < n 在两边加 p(m) 后成为 m < n + p(m)，Lean 以 Nat.minFac m 代入其右端。",
+      "dependencies": "上界使用自然数加法、严格顺序和 Nat.minFac。原式的减法等价由加法保序以及 p(m) ≤ m 保证。",
+      "hypotheses": "m 为合数，p(m) 是它的素因子，因而 p(m) ≤ m。即便把原式读成自然数减法，也不会发生截断。",
+      "nonvacuity": "对 m = 25、n = 23，偏移为 2，小于最小素因子 5。取 c = 1 时下界也同时成立。",
+      "quantifiers": "对每个合格 n，所选 m 同时承担偏移两条边。上界随见证 m 的最小素因子改变。",
+      "scope_and_credit": "1980 年原书同页先定义最小素因子，随后以 m − p(m) < n 写此界。本站保留同一数学条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "0 和 1 已被合数条件排除。对偶合数最小素因子为 2，故若它充当见证，依严格上界只能有偏移 1。",
+      "clause": "least-prime-factor",
+      "conclusion": "参与严格上界的是 m 的最小素因子，因此每个见证的可用偏移范围由该因子决定。",
+      "definitions": "Nat.minFac m 在 m 大于 1 时取 m 的最小素因子，恰对应中英文假设中的 p(m)。",
+      "dependencies": "Nat.minFac 来自 Mathlib，并且作用于同一个由存在量词绑定的 m，无需额外选取因子。",
+      "hypotheses": "该值用于已被限定为合数的自然数 m。合数条件提供 m > 1 并排除把素数自身作为见证的情况。",
+      "nonvacuity": "例如 25 的最小素因子为 5，允许偏移 2 并可配合 c = 1。这表明限制与严格下界可同时成立。",
+      "quantifiers": "p(m) 由所选的 m 唯一确定，m 在 n 之后选择。目标没有另设独立的素数参数。",
+      "scope_and_credit": "最小素因子沿用 1980 年第 92 页原文定义。1992 年式（8）与 A401176 的合数极小值也沿用这一含义。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a331c5e9e1c28a62c857b545047bec018fde9ad8a983fca74aa617e272eedec6",
+  "repository": "lean4human/L4H-20261213-093702-E938-CompositeOffsetsBelowLeastPrimeFactor",
+  "reviewer_operation": "site-review-RlqPiZ2OzC11Xb6446dl53oEcLKRgdDVx92n65vz3p8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261213-093702-E938-CompositeOffsetsBelowLeastPrimeFactor 对应清单 1106-054 和外部第 463 题。该题号中的 E938 是本站编号的一部分。已核对 revision 3 的管理正文和固定 Git blob，且 Target.lean 的 SHA-256 与冻结坐标一致。1980 年专著扫描的 SHA-256 为 0cbf0c32f0ab1e1c71db5121a88bac905bf976c4a6ab6bb6d7d9cf9ddd184ed3，封面署名为 P. Erdős 与 R. L. Graham，目录确认第 9 节，PDF 第 88 页为印本第 92 页。该页的“Given c”段在加权和问题之后另行提问。原句中 m > n + c 给出严格下界，m − p(m) < n 等价于 m < n + p(m)。前文定义 p(m) 为最小素因子。取自然数 c 已覆盖任意常数请求，因为较大整数下界给出的见证也满足较小下界。阈值可随 c 变化，且同一阈值以上的每个 n 都须有见证。证明冻结命题 P 即得到整项肯定答案。其经典否定等价于存在某个自然数 c，使得每个候选门槛之后仍有一个 n，对该 n 的所有合数 m，至少一条严格不等式失败。有限个坏 n 可以由提高门槛避开。原版以疑问提出，分类和登记均应为 open-question，数论、素数与 Erdős 问题系列标签均吻合。源引文的两位作者与 sourceYear 1980 可由所引版本确认。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=88\n\n固定索引记录（数据库提交 94ee21c86da70595f52f97b8e50eab170d969d01）把第 463 题的开放状态日期记为 2025-08-31，和同版管理引文的 open-as-of 一致。偏移函数版蕴含 P，因为对每个 c 可取足够大的门槛，使 f(n) ≥ c 且适用原见证。反向从 P 为每个 k 取门槛 n₀(k)，再递增选 T(k) ≥ max(k, n₀(k))。当 n > T(0) 时令 f(n) 为满足 T(k) < n 的最大 k，早期值取 0。该集合非空且有限，f(n) → ∞，并可用门槛 n₀(f(n)) 的见证。固定提交 9bc65daced6ad17f08f3fada894af359ce75c38b 的 Erdos463.erdos_463 位于第 41–45 行，Git blob 为 5408691fd4a5a96704af8b7e709d11037a4acf15。其 Nat.Composite 定义正是 1 < m 且 ¬m.Prime。声明正文为 sorry，文件页首和该提交 LICENSE 标明 Apache 2.0。管理稿把它作为等价形式化引文，归功范围准确。https://www.erdosproblems.com/463 https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/463.lean#L41\n\nErdős 的 1992 年 Eureka 文章第 47 页数论第 2 项，扫描叶 49，式（8）只要求 m > n，恰为 c = 0。紧接的段落另问最大例外和归一化到平方根尺度后的正极限。印刷的极小值公式只写 m > n，合数限定由前问语境给出。OEIS A401176 明写只在合数中取极小值，Manyama 的数表含 0 至 10000 共 10001 项。按合数限定，a(n) > 0 等价于该 n 实例存在 c = 0 的见证。若所问平方根正极限成立，固定 c 后用下标 n + c 的极小值可得 m > n + c 且 m − p(m) < n，因为 a(n + c) 最终大于 c。1992 年原件把它作为问题，数表仅给有限实例。两项管理引文均保留为普通背景。所核固定材料没有完整证明或否证，现存引文的角色符合证据。本站若要记为 proved 或 disproved，须有同一固定目标相应方向的正式题仓验证和站内接纳回执。本次提交是来源及目标对应关系的独立审核。https://archive.org/details/eureka-51/page/n49/mode/1up https://oeis.org/A401176",
+  "source_digest": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077",
+  "target_id": "proposition"
+}

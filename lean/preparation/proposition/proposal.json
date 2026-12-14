@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $c$, is there a threshold $n_0(c)$ such that for every integer $n>n_0(c)$",
+      "id": "eventual-threshold",
+      "lean_fragment": "∀ c : ℕ, ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "一个合数 $m$",
+      "id": "composite-witness",
+      "lean_fragment": "∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n+c<m",
+      "id": "strict-lower-bound",
+      "lean_fragment": "n + c < m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m<n+p(m)",
+      "id": "strict-upper-bound",
+      "lean_fragment": "m < n + Nat.minFac m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p(m)$ 表示合数 $m$ 的最小素因子。",
+      "id": "least-prime-factor",
+      "lean_fragment": "Nat.minFac m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f5ec49223d82df2d87b69c612d7b4be84a0de10e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the original question with a threshold for each offset bound and a composite witness for each integer above that threshold. This lets a proof or a disproof answer the original yes-or-no question.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. Thomas F. Bloom’s index and the Formal Conjectures Authors give the equivalent formulation with an offset function tending to infinity.",
+      "motivation": "The question asks whether every sufficiently large integer has a composite to its right whose distance exceeds any prescribed bound and stays below that composite’s least prime factor.",
+      "statement": "For every nonnegative integer $c$, is there a threshold $n_0(c)$ such that for every integer $n>n_0(c)$ some composite integer $m$ satisfies both of the following strict inequalities?\n$$\nn+c<m<n+p(m)\n$$",
+      "title": "Erdős Problem 463 on diverging composite offsets below the least prime factor"
+    },
+    "zh": {
+      "contribution": "Lean 目标为每个偏移下界指定一个门槛，并要求门槛以上的每个整数各有一个合数作为见证。证明目标或证明其否定即可回答原问。",
+      "credit": "保罗·埃尔德什和罗纳德·格雷厄姆在 1980 年的专著中提出原问。托马斯·布卢姆的问题索引和 Formal Conjectures 作者给出了使用趋于无穷的偏移函数的等价表述。",
+      "motivation": "原问考察每个充分大的整数右侧是否都有一个合数，其距离超过任意预先指定的下界，同时小于该合数的最小素因子。",
+      "statement": "对每个非负整数 $c$，是否都存在一个门槛 $n_0(c)$，使得每个超过 $n_0(c)$ 的整数 $n$ 都有一个合数 $m$ 满足下列严格不等式？\n$$\nn+c<m<n+p(m)\n$$",
+      "title": "Erdős 第 463 题中趋于无穷且小于最小素因子的合数偏移"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093702-E938-CompositeOffsetsBelowLeastPrimeFactor",
+  "review_scope": {
+    "boundary_cases": "包含 c = 0，因而仍要求 m > n。n = n₀ 不触发见证要求。偏移等于 c 或等于 p(m) 均被排除。0、1 和素数都不能充当 m。",
+    "correspondence": {
+      "conclusion": "同一个合数 m 必须同时满足 n + c < m 与 m < n + p(m)。第二式由原文 m − p(m) < n 两边加 p(m) 得到，严格方向保持。Lean 冻结 P，证明 P 回答是，证明 ¬P 回答否。",
+      "correspondence": "逐字比对冻结稿和同版管理内容的四个双语字段。指定 KaTeX 0.19.1 以 strict 和 throwOnError 模式成功渲染英文题面 5 处、中文题面 6 处及两版假设各 7 处。两条显示公式各保留两个严格小于号，门槛下标在 MathML 中为 n 的下标 0，中文以“超过”表达英文内联的门槛不等式。",
+      "definitions": "两种语言均以 p(m) 表示合数 m 的最小素因子。Lean 用 1 < m 与 ¬ Nat.Prime m 的合取刻画自然数合数，并用 Nat.minFac m 表示该合数的最小素因子。",
+      "hypotheses": "任取自然数 c，存在可随 c 变化的自然数门槛 n₀。此后对每个自然数 n，仅在 n₀ < n 时要求见证。中英文假设均明确门槛和见证的依赖关系。",
+      "reviewer": "site-review-RlqPiZ2OzC11Xb6446dl53oEcLKRgdDVx92n65vz3p8",
+      "scope": "直接覆盖 1980 年关于任意偏移下界的整项是非问。1992 年的式（8）是取 c = 0 的子情形。其最大例外及平方根渐近式各有额外要求。A401176 提供合数范围下的定义和有限数表。固定 Formal Conjectures 文件给出整个问题的等价陈述，声明体为 sorry。",
+      "source_statement": "Paul Erdős 与 Ronald L. Graham 合著的 1980 年专著第 9 节印本第 92 页，对应 PDF 第 88 页。以“Given c”起首的原句是“Given c, is it true that for n > n₀(c) there is always a composite number m > n + c for which m − p(m) < n?”。该段独立于上一段最小素因子加权和的提问。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=88"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，使用其自然数、Nat.Prime 和 Nat.minFac。已比对固定外部文件及其自定义 Nat.Composite 的定义。本站目标展开合数条件，无需依赖外部声明或其证明。",
+    "domains": "c、n₀、n、m 均为 ℕ，且 m 必须大于 1。n₀ 为非负时，题面中超过它的整数 n 自动为正。自然数 c 对任意实常数下界亦足够，取一个不小于该常数的自然数即可。",
+    "nonvacuity": "每个自然数门槛之上都有无限多个 n。例如取 n = 23、c = 1、m = 25 时偏移为 2，最小素因子为 5，两个严格界均可满足。该单点例子仅说明条件可同时成立。",
+    "preparer": "site-publication-f5ec49223d82df2d87b69c612d7b4be84a0de10e",
+    "reviewer": "site-review-RlqPiZ2OzC11Xb6446dl53oEcLKRgdDVx92n65vz3p8",
+    "source_sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077",
+    "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 9, page 92, the standalone question beginning “Given c” after the least-prime-factor weighted sum.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. The Formal Conjectures Authors gave an equivalent Lean statement for Erdős Problem 463.",
+    "revision": "f5ec49223d82df2d87b69c612d7b4be84a0de10e",
+    "sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077"
+  },
+  "source_digest": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077",
+  "sources": {
+    "README.md": {
+      "sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ c : ℕ, ∃ n₀ : ℕ, ∀ n : ℕ, n₀ < n →\n  ∃ m : ℕ, 1 < m ∧ ¬ Nat.Prime m ∧ n + c < m ∧ m < n + Nat.minFac m\n)\n",
+    "state": "preparing",
+    "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108"
+  },
+  "target_id": "proposition"
+}
