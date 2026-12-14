@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108",
-      "source": {
-        "revision": "f5ec49223d82df2d87b69c612d7b4be84a0de10e",
-        "path": "README.md",
-        "sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 9, page 92, the standalone question beginning “Given c” after the least-prime-factor weighted sum.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. The Formal Conjectures Authors gave an equivalent Lean statement for Erdős Problem 463."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative integer $c$, is there a threshold $n_0(c)$ such that for every integer $n>n_0(c)$ some composite integer $m$ satisfies both of the following strict inequalities?\n$$\nn+c<m<n+p(m)\n$$",
@@ -36,7 +23,44 @@
           "title": "Erdős 第 463 题中趋于无穷且小于最小素因子的合数偏移",
           "value": "形式化题面明确门槛可随偏移下界变化。每个充分大的整数右侧都须有一个合数，其偏移严格大于该下界且小于它的最小素因子。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "包含 c = 0，因而仍要求 m > n。n = n₀ 不触发见证要求。偏移等于 c 或等于 p(m) 均被排除。0、1 和素数都不能充当 m。",
+        "correspondence": {
+          "conclusion": "同一个合数 m 必须同时满足 n + c < m 与 m < n + p(m)。第二式由原文 m − p(m) < n 两边加 p(m) 得到，严格方向保持。Lean 冻结 P，证明 P 回答是，证明 ¬P 回答否。",
+          "correspondence": "逐字比对冻结稿和同版管理内容的四个双语字段。指定 KaTeX 0.19.1 以 strict 和 throwOnError 模式成功渲染英文题面 5 处、中文题面 6 处及两版假设各 7 处。两条显示公式各保留两个严格小于号，门槛下标在 MathML 中为 n 的下标 0，中文以“超过”表达英文内联的门槛不等式。",
+          "definitions": "两种语言均以 p(m) 表示合数 m 的最小素因子。Lean 用 1 < m 与 ¬ Nat.Prime m 的合取刻画自然数合数，并用 Nat.minFac m 表示该合数的最小素因子。",
+          "hypotheses": "任取自然数 c，存在可随 c 变化的自然数门槛 n₀。此后对每个自然数 n，仅在 n₀ < n 时要求见证。中英文假设均明确门槛和见证的依赖关系。",
+          "reviewer": "site-review-RlqPiZ2OzC11Xb6446dl53oEcLKRgdDVx92n65vz3p8",
+          "scope": "直接覆盖 1980 年关于任意偏移下界的整项是非问。1992 年的式（8）是取 c = 0 的子情形。其最大例外及平方根渐近式各有额外要求。A401176 提供合数范围下的定义和有限数表。固定 Formal Conjectures 文件给出整个问题的等价陈述，声明体为 sorry。",
+          "source_statement": "Paul Erdős 与 Ronald L. Graham 合著的 1980 年专著第 9 节印本第 92 页，对应 PDF 第 88 页。以“Given c”起首的原句是“Given c, is it true that for n > n₀(c) there is always a composite number m > n + c for which m − p(m) < n?”。该段独立于上一段最小素因子加权和的提问。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=88"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，使用其自然数、Nat.Prime 和 Nat.minFac。已比对固定外部文件及其自定义 Nat.Composite 的定义。本站目标展开合数条件，无需依赖外部声明或其证明。",
+        "domains": "c、n₀、n、m 均为 ℕ，且 m 必须大于 1。n₀ 为非负时，题面中超过它的整数 n 自动为正。自然数 c 对任意实常数下界亦足够，取一个不小于该常数的自然数即可。",
+        "evidence": {
+          "audit_sha256": "330f1e7439a70b3f978979f4d20eebf16f870f75c880e49d740c1ad4c2454a9c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a331c5e9e1c28a62c857b545047bec018fde9ad8a983fca74aa617e272eedec6"
+        },
+        "nonvacuity": "每个自然数门槛之上都有无限多个 n。例如取 n = 23、c = 1、m = 25 时偏移为 2，最小素因子为 5，两个严格界均可满足。该单点例子仅说明条件可同时成立。",
+        "preparer": "site-publication-f5ec49223d82df2d87b69c612d7b4be84a0de10e",
+        "reviewer": "site-review-RlqPiZ2OzC11Xb6446dl53oEcLKRgdDVx92n65vz3p8",
+        "source_sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077",
+        "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 9, page 92, the standalone question beginning “Given c” after the least-prime-factor weighted sum.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question in their 1980 monograph. The Formal Conjectures Authors gave an equivalent Lean statement for Erdős Problem 463.",
+        "revision": "f5ec49223d82df2d87b69c612d7b4be84a0de10e",
+        "sha256": "5bf3f3100d8cc52eebb1a975172327ebf0888749d6ca5d52351153a83d600077"
+      },
+      "state": "ready",
+      "target_digest": "96d1301045fd953505c2da4988d2b1ac3c7e446f684edf64efe8e6112dd19108"
     }
   }
 }
